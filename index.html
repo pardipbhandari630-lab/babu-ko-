@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prashant Restaurant & Homestay | Dang, Nepal</title>
+
+  <!-- Local Bootstrap 5 CSS & Icons -->
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <link href="bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #b83b24; /* Warm Nepali terracotta red */
+      --secondary-color: #2c3e50;
+      --accent-color: #e6a23c;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .navbar {
+      background-color: var(--secondary-color) !important;
+    }
+
+    /* Hero section using your uploaded food photo */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+                  url('food.jpg') center/cover no-repeat;
+      color: #fff;
+      padding: 130px 0;
+    }
+
+    .btn-primary-custom {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #fff;
+    }
+
+    .btn-primary-custom:hover {
+      background-color: #962f1c;
+      border-color: #962f1c;
+      color: #fff;
+    }
+
+    .card-menu {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-menu:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .homestay-img {
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .filter-btn.active {
+      background-color: var(--primary-color);
+      color: #fff;
+      border-color: var(--primary-color);
+    }
+
+    .badge-price {
+      background-color: var(--accent-color);
+      color: #212529;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background-color: var(--secondary-color);
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <i class="bi bi-shop me-2 text-warning"></i>Prashant Restaurant & Homestay
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#homestay">Homestay</a></li>
+          <li class="nav-item"><a class="nav-link" href="#booking">Book Now</a></li>
+        </ul>
+        <button class="btn btn-warning ms-lg-3 position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+          <i class="bi bi-cart3 me-1"></i> Order
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero text-center">
+    <div class="container">
+      <h1 class="display-4 fw-bold mb-3">Welcome to Prashant Restaurant</h1>
+      <p class="lead mb-4">Authentic Nepali & Tharu Traditional Food, Local Drinks & Peaceful Homestay in Dang, Nepal</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="#menu" class="btn btn-primary-custom btn-lg px-4">Explore Menu</a>
+        <a href="#homestay" class="btn btn-outline-light btn-lg px-4">View Homestay</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Our Traditional Menu</h2>
+        <p class="text-muted">Freshly prepared Nepali & Tharu delicacies from Dang</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="d-flex justify-content-center gap-2 mb-4 flex-wrap">
+        <button class="btn btn-outline-secondary filter-btn active" onclick="filterMenu('all', this)">All</button>
+        <button class="btn btn-outline-secondary filter-btn" onclick="filterMenu('food', this)">Traditional Food</button>
+        <button class="btn btn-outline-secondary filter-btn" onclick="filterMenu('drinks', this)">Drinks</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="row g-4" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Homestay Section (Uses your 3 uploaded room photos) -->
+  <section id="homestay" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Comfortable Homestay in Dang</h2>
+        <p class="text-muted">Experience warm Nepali hospitality, clean rooms, and peaceful surroundings</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Room 1 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <img src="room1.jpg" class="card-img-top homestay-img" alt="Standard Suite Room">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="card-title mb-0">Standard Suite</h5>
+                <span class="badge badge-price">NPR 1,500 / night</span>
+              </div>
+              <p class="card-text text-muted small flex-grow-1">Cozy room with lounge seating, free Wi-Fi, hot water, and morning Nepali masala tea.</p>
+              <a href="#booking" class="btn btn-sm btn-primary-custom w-100 mt-2" onclick="selectBookingType('Standard Suite (NPR 1,500/night)')">Book Room</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room 2 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <img src="room2.jpg" class="card-img-top homestay-img" alt="Deluxe Bedroom">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="card-title mb-0">Deluxe King Room</h5>
+                <span class="badge badge-price">NPR 2,200 / night</span>
+              </div>
+              <p class="card-text text-muted small flex-grow-1">Spacious modern room with king-size bed, attached bath, and complimentary breakfast.</p>
+              <a href="#booking" class="btn btn-sm btn-primary-custom w-100 mt-2" onclick="selectBookingType('Deluxe King Room (NPR 2,200/night)')">Book Room</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room 3 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <img src="room3.jpg" class="card-img-top homestay-img" alt="Family Apartment Homestay">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="card-title mb-0">Family Homestay Suite</h5>
+                <span class="badge badge-price">NPR 3,000 / night</span>
+              </div>
+              <p class="card-text text-muted small flex-grow-1">Full apartment setup with dining area, kitchen access, traditional Tharu dinner, and breakfast.</p>
+              <a href="#booking" class="btn btn-sm btn-primary-custom w-100 mt-2" onclick="selectBookingType('Family Homestay Suite (NPR 3,000/night)')">Book Suite</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="py-5 bg-light">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="card shadow-sm border-0 p-4">
+            <h3 class="fw-bold text-center mb-3">Reserve a Table or Homestay</h3>
+            <form id="bookingForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-control" id="guestName" placeholder="Your name" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control" id="guestPhone" placeholder="+977-98XXXXXXXX" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Booking Type</label>
+                  <select class="form-select" id="bookingType">
+                    <option>Restaurant Table</option>
+                    <option>Standard Suite (NPR 1,500/night)</option>
+                    <option>Deluxe King Room (NPR 2,200/night)</option>
+                    <option>Family Homestay Suite (NPR 3,000/night)</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Date</label>
+                  <input type="date" class="form-control" id="bookingDate" required>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Special Request / Number of Guests</label>
+                  <textarea class="form-control" id="guestNotes" rows="2" placeholder="e.g., 4 guests, vegetarian meal"></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary-custom w-100 py-2">Confirm Reservation</button>
+                </div>
+              </div>
+            </form>
+            <div id="bookingAlert" class="alert alert-success mt-3 d-none mb-0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold"><i class="bi bi-bag-check me-2"></i>Your Order</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <ul class="list-group list-group-flush mb-3" id="cartItems"></ul>
+      <div class="mt-auto border-top pt-3">
+        <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+          <span>Total:</span>
+          <span id="cartTotal">NPR 0</span>
+        </div>
+        <button class="btn btn-primary-custom w-100" onclick="placeOrder()">Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-4 text-center">
+    <div class="container">
+      <h5 class="fw-bold text-white">Prashant Restaurant & Homestay</h5>
+      <p class="mb-1"><i class="bi bi-geo-alt-fill text-warning me-1"></i> Dang, Lumbini Province, Nepal</p>
+      <p class="mb-0 small text-secondary">&copy; 2026 Prashant Restaurant & Homestay. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Local Bootstrap 5 JS -->
+  <script src="bootstrap.bundle.min.js"></script>
+
+  <script>
+    const menuItems = [
+      { id: 1, name: "Thakali / Nepali Dal Bhat", category: "food", price: 350, desc: "Traditional rice, lentil soup, gundruk, seasonal veg, pickle & ghee." },
+      { id: 2, name: "Tharu Dhikri & Ghongi", category: "food", price: 400, desc: "Dang's famous steamed rice flour dish served with spiced local gravy." },
+      { id: 3, name: "Special Vegetable & Paneer Curry", category: "food", price: 320, desc: "Rich spiced curry served with steamed basmati rice and fresh coriander." },
+      { id: 4, name: "Pork / Chicken Sekuwa", category: "food", price: 380, desc: "Charcoal-grilled Nepali spiced meat served with beaten rice (chiura)." },
+      { id: 5, name: "Buff / Veg Mo:Mo", category: "food", price: 180, desc: "Steamed dumplings served with spicy homemade tomato-sesame achar." },
+      { id: 6, name: "Sel Roti & Aloo Dum", category: "food", price: 150, desc: "Crispy sweet rice bread paired with spicy potato curry." },
+      { id: 7, name: "Nepali Masala Chiya", category: "drinks", price: 50, desc: "Hot milk tea brewed with cardamom, ginger, and clove." },
+      { id: 8, name: "Local Chhyang / Tongba", category: "drinks", price: 250, desc: "Traditional fermented millet drink served warm or chilled." },
+      { id: 9, name: "Sweet Lassi / Mohi", category: "drinks", price: 120, desc: "Refreshing homemade yogurt drink topped with nuts." }
+    ];
+
+    let cart = [];
+
+    function renderMenu(filter = 'all') {
+      const grid = document.getElementById('menuGrid');
+      const items = filter === 'all' ? menuItems : menuItems.filter(i => i.category === filter);
+
+      grid.innerHTML = items.map(item => `
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 card-menu border-0 shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h6 class="card-title fw-bold mb-0">${item.name}</h6>
+                <span class="badge badge-price ms-2">NPR ${item.price}</span>
+              </div>
+              <p class="card-text text-muted small flex-grow-1">${item.desc}</p>
+              <button class="btn btn-sm btn-outline-danger w-100 mt-2" onclick="addToCart(${item.id})">
+                <i class="bi bi-plus-circle me-1"></i>Add to Order
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterMenu(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenu(category);
+    }
+
+    function addToCart(id) {
+      const item = menuItems.find(i => i.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      updateCart();
+    }
+
+    function updateQty(id, change) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += change;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      }
+      updateCart();
+    }
+
+    function updateCart() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = `NPR ${total}`;
+
+      const list = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        list.innerHTML = `<li class="list-group-item text-center text-muted py-4">Your cart is empty.</li>`;
+        return;
+      }
+
+      list.innerHTML = cart.map(item => `
+        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+          <div>
+            <div class="fw-semibold">${item.name}</div>
+            <small class="text-muted">NPR ${item.price} × ${item.qty}</small>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-outline-secondary px-2 py-0" onclick="updateQty(${item.id}, -1)">-</button>
+            <span class="fw-bold">NPR ${item.price * item.qty}</span>
+            <button class="btn btn-sm btn-outline-secondary px-2 py-0" onclick="updateQty(${item.id}, 1)">+</button>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    function placeOrder() {
+      if (cart.length === 0) {
+        alert("Please add at least one item to your order.");
+        return;
+      }
+      alert("Thank you! Your order has been received at Prashant Restaurant, Dang.");
+      cart = [];
+      updateCart();
+    }
+
+    function selectBookingType(type) {
+      document.getElementById('bookingType').value = type;
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value;
+      const type = document.getElementById('bookingType').value;
+      const date = document.getElementById('bookingDate').value;
+
+      const alertBox = document.getElementById('bookingAlert');
+      alertBox.textContent = `Thank you, ${name}! Your reservation for "${type}" on ${date} has been recorded. We will contact you shortly.`;
+      alertBox.classList.remove('d-none');
+      this.reset();
+    });
+
+    // Initial load
+    renderMenu();
+    updateCart();
+  </script>
+</body>
+</html>
